@@ -1,0 +1,26 @@
+meta {
+  name: 06 Danh sach hoi thoai
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base}}/api/zalo/threads?limit=50
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 50
+}
+
+headers {
+  X-API-Key: {{api_key}}
+}
+
+tests {
+  test("có hội thoại của khách test", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().threads.some((t) => t.user_id === "bruno-user")).to.equal(true);
+  });
+}

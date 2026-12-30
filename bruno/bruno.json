@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "PAIA Zalo Webhook",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

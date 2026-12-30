@@ -1,0 +1,29 @@
+meta {
+  name: 11 Thong tin OA
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base}}/zalo-proxy
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "path": "/v2.0/oa/getoa",
+    "accessToken": "{{zalo_token}}"
+  }
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("zalo_token")) throw new Error("Chưa điền zalo_token trong environment local");
+}
+
+tests {
+  test("Zalo chấp nhận", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().error, res.getBody().message).to.equal(0);
+  });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: 14 Token cua API
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base}}/zalo-api/v2.0/oa/getoa
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{api_key}}
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("api_key")) throw new Error("Chưa điền api_key trong environment local");
+}
+
+tests {
+  test("token API đang giữ còn dùng được", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().error, res.getBody().message).to.equal(0);
+  });
+}
+
+docs {
+  Không gửi access_token: server tự dùng token của mình. Không gửi tin cho ai.
+}

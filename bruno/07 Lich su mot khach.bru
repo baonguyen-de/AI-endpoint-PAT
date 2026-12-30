@@ -1,0 +1,27 @@
+meta {
+  name: 07 Lich su mot khach
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base}}/api/zalo/threads/bruno-user/messages?limit=50
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 50
+}
+
+headers {
+  X-API-Key: {{api_key}}
+}
+
+tests {
+  test("tin mới nhất nằm cuối", function () {
+    expect(res.getStatus()).to.equal(200);
+    const messages = res.getBody().messages;
+    expect(messages[messages.length - 1].msg_id).to.equal(bru.getVar("last_msg_id"));
+  });
+}

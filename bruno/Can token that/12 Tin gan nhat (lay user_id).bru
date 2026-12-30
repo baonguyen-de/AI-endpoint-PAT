@@ -1,0 +1,33 @@
+meta {
+  name: 12 Tin gan nhat (lay user_id)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base}}/zalo-proxy
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "path": "/v2.0/oa/listrecentchat?data=%7B%22offset%22%3A0%2C%22count%22%3A5%7D",
+    "accessToken": "{{zalo_token}}"
+  }
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("zalo_token")) throw new Error("Chưa điền zalo_token trong environment local");
+}
+
+tests {
+  test("Zalo chấp nhận", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().error, res.getBody().message).to.equal(0);
+  });
+}
+
+docs {
+  Nhắn cho OA một tin trước. user_id của bạn là from_id của tin có src = 1.
+}

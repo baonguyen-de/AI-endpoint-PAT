@@ -1,0 +1,49 @@
+meta {
+  name: 02 Webhook nhan tin
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base}}/webhook/zalo
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  Script tab tạo nội dung này
+}
+
+script:pre-request {
+  // Tạo một tin nhắn mới mỗi lần gửi, và ký như Zalo nếu có oa_secret.
+  const CryptoJS = require("crypto-js");
+  const ts = Date.now().toString();
+  const appId = bru.getEnvVar("app_id") || "1";
+  const msgId = "bruno-" + ts;
+  const body = JSON.stringify({
+    app_id: appId,
+    event_name: "user_send_text",
+    timestamp: ts,
+    sender: { id: "bruno-user" },
+    recipient: { id: "bruno-oa" },
+    message: { msg_id: msgId, text: "Cho mình xin báo giá 500 hộp carton", attachments: [] }
+  });
+  const mac = "mac=" + CryptoJS.SHA256(appId + body + ts + (bru.getEnvVar("oa_secret") || "")).toString();
+  req.setBody(body);
+  req.setHeader("X-ZEvent-Signature", mac);
+  bru.setVar("last_body", body);
+  bru.setVar("last_mac", mac);
+  bru.setVar("last_msg_id", msgId);
+  bru.setVar("before_ts", String(Number(ts) - 1));
+}
+
+tests {
+  test("đã nhận tin", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("received");
+  });
+}

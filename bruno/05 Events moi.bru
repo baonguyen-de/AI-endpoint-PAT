@@ -1,0 +1,32 @@
+meta {
+  name: 05 Events moi
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base}}/api/zalo/events?since_ts={{before_ts}}
+  body: none
+  auth: none
+}
+
+params:query {
+  since_ts: {{before_ts}}
+}
+
+headers {
+  X-API-Key: {{api_key}}
+}
+
+tests {
+  test("có tin vừa gửi, và chỉ một lần", function () {
+    expect(res.getStatus()).to.equal(200);
+    const found = res.getBody().events.filter((e) => e.msg_id === bru.getVar("last_msg_id"));
+    expect(found.length).to.equal(1);
+    expect(found[0].sender_id).to.equal("bruno-user");
+  });
+}
+
+docs {
+  Chạy request 02 trước. Muốn xem mọi tin thì đổi since_ts thành 0.
+}

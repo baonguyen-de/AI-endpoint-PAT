@@ -1,0 +1,38 @@
+meta {
+  name: 13 GUI TIN THAT
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base}}/zalo-api/v3.0/oa/message/cs
+  body: json
+  auth: none
+}
+
+headers {
+  access_token: {{zalo_token}}
+}
+
+body:json {
+  {
+    "recipient": { "user_id": "{{user_id}}" },
+    "message": { "text": "Tin test từ Bruno" }
+  }
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("zalo_token")) throw new Error("Chưa điền zalo_token trong environment local");
+  if (!bru.getEnvVar("user_id")) throw new Error("Chưa điền user_id trong environment local");
+}
+
+tests {
+  test("Zalo chấp nhận", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().error, res.getBody().message).to.equal(0);
+  });
+}
+
+docs {
+  Gửi tin thật tới user_id. Chỉ dùng user_id của chính bạn.
+}

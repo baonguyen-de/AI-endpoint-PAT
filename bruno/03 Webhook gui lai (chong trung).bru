@@ -1,0 +1,31 @@
+meta {
+  name: 03 Webhook gui lai (chong trung)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base}}/webhook/zalo
+  body: text
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:text {
+  Script tab dùng lại nội dung của request 02
+}
+
+script:pre-request {
+  // Gửi lại đúng tin của request 02, giống khi Zalo retry.
+  req.setBody(bru.getVar("last_body"));
+  req.setHeader("X-ZEvent-Signature", bru.getVar("last_mac"));
+}
+
+tests {
+  test("gửi lại vẫn trả 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

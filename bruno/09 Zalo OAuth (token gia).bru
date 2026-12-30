@@ -1,0 +1,32 @@
+meta {
+  name: 09 Zalo OAuth (token gia)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base}}/zalo-oauth/v4/oa/access_token
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  secret_key: fake
+}
+
+body:form-urlencoded {
+  refresh_token: fake
+  app_id: 1
+  grant_type: refresh_token
+}
+
+tests {
+  test("Zalo có trả lời và từ chối token giả", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().error).to.be.below(0);
+  });
+}
+
+docs {
+  Đừng thay bằng refresh token thật: mỗi token chỉ dùng được một lần.
+}

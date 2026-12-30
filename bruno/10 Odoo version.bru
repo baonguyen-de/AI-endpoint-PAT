@@ -1,0 +1,27 @@
+meta {
+  name: 10 Odoo version
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base}}/jsonrpc
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "jsonrpc": "2.0",
+    "method": "call",
+    "id": 1,
+    "params": { "service": "common", "method": "version", "args": [] }
+  }
+}
+
+tests {
+  test("Odoo có trả lời", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().result.server_version).to.be.a("string");
+  });
+}

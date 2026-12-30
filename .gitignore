@@ -1,0 +1,12 @@
+.env
+bin/
+/server
+*.exe
+*.test
+*.out
+coverage.html
+.DS_Store
+data/
+.idea/
+# Tài liệu nội bộ, không đưa lên repo public
+BACKEND_WEBHOOK_SPEC.md

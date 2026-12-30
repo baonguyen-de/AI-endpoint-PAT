@@ -1,0 +1,25 @@
+meta {
+  name: 08 Zalo proxy thieu token
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base}}/zalo-proxy
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "path": "/v2.0/oa/getoa",
+    "accessToken": ""
+  }
+}
+
+tests {
+  test("báo thiếu token", function () {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().code).to.equal("MISSING_ACCESS_TOKEN");
+  });
+}
